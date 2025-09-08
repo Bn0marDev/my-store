@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafafa;
+  --foreground: #141414;
+  --primary-color: #2a2a2a;
+  --muted: #6b7280;
+  --card-bg: #ffffff;
+  --border: #e5e7eb;
+  --button-bg: #111827;
+  --button-bg-hover: #0b1220;
+  --button-text: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Removed media-query based dark theme to rely solely on html.dark class */
+
+body {
+  background: var(--background);
+  color: var(--primary-color);
+  direction: rtl;
+  font-family: 'Arial', sans-serif;
+  background-image:
+    radial-gradient(1200px 600px at 100% -10%, rgba(99,102,241,0.08), transparent 40%),
+    radial-gradient(1000px 600px at -10% 110%, rgba(16,185,129,0.08), transparent 40%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+.btn-primary:hover { background-color: var(--button-bg-hover); }
+
+/* Responsive text adjustments */
+h1, h2, h3, p, span, button {
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* Tailwind dark mode support */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html.dark {
+    --background: #0b0b0b;
+    --foreground: #e7e7e7;
+    --primary-color: #d1d5db;
+    --muted: #9ca3af;
+    --card-bg: #111111;
+    --border: #262626;
+    --button-bg: #f3f4f6;
+    --button-bg-hover: #e5e7eb;
+    --button-text: #111827;
+    background-color: var(--background);
+    color: var(--primary-color);
+  }
+}
+
+@keyframes cart-bump { 0% { transform: translateY(0) scale(1); } 30% { transform: translateY(-2px) scale(1.05); } 100% { transform: translateY(0) scale(1); } }
+.animate-bump { animation: cart-bump 300ms ease; }
+
+@keyframes fadein { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+.animate-fadein { animation: fadein .4s ease; }
+@keyframes fadeinslow { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fadeinslow { animation: fadeinslow .35s ease; }
