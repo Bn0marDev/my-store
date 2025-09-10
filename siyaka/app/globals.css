@@ -1,4 +1,12 @@
+/* نص ليلي ونهاري لكل النصوص */
+.text-main {
+  color: var(--primary-color) !important;
+}
+.text-muted {
+  color: var(--muted) !important;
+}
 @import "tailwindcss";
+
 
 :root {
   --background: #fafafa;
@@ -10,6 +18,18 @@
   --button-bg: #111827;
   --button-bg-hover: #0b1220;
   --button-text: #ffffff;
+}
+
+[data-theme='dark'] {
+  --background: #18181b;
+  --foreground: #fafafa;
+  --primary-color: #fafafa;
+  --muted: #a1a1aa;
+  --card-bg: #23232a;
+  --border: #27272a;
+  --button-bg: #fbbf24;
+  --button-bg-hover: #f59e42;
+  --button-text: #18181b;
 }
 
 @theme inline {
@@ -31,6 +51,7 @@ body {
     radial-gradient(1000px 600px at -10% 110%, rgba(16,185,129,0.08), transparent 40%);
   background-attachment: fixed;
   background-repeat: no-repeat;
+  transition: background 0.3s, color 0.3s;
 }
 
 .container {
@@ -48,12 +69,69 @@ body {
   color: var(--button-text);
   transition: background-color 0.2s ease, opacity 0.2s ease;
 }
+
+.card {
+  background: var(--card-bg);
+  color: var(--primary-color);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: var(--button-bg-hover);
+}
 .btn-primary:hover { background-color: var(--button-bg-hover); }
 
 /* Responsive text adjustments */
-h1, h2, h3, p, span, button {
+/* تعميم ألوان النصوص حسب النمط */
+/* تعميم ألوان النصوص فقط للعناوين والفقرات والعناصر النصية */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--primary-color);
   word-break: break-word;
   line-height: 1.4;
+}
+p, span, label {
+  color: var(--primary-color);
+  word-break: break-word;
+  line-height: 1.4;
+}
+input, textarea, select {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--primary-color);
+  transition: background 0.3s, color 0.3s;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+}
+.card, .Card, .CardContent, .bg-white, .bg-neutral-50, .bg-neutral-100 {
+  background: var(--card-bg) !important;
+  color: var(--primary-color) !important;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: background 0.3s, color 0.3s;
+}
+.btn-primary, button, .Button {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: 1px solid var(--border);
+  transition: background-color 0.2s, color 0.2s;
+}
+.btn-primary:hover, button:hover, .Button:hover {
+  background-color: var(--button-bg-hover);
+}
+/* تعميم ألوان الحقول للواجهة الأمامية */
+input, textarea, select {
+  background: var(--card-bg);
+  color: var(--primary-color);
+  border: 1px solid var(--border);
+  transition: background 0.3s, color 0.3s;
+}
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
 }
 
 /* Tailwind dark mode support */

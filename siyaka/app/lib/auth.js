@@ -1,4 +1,4 @@
-"use client";
+git commit --amend --reset-authorgit commit --amend --reset-authorgit commit --amend --reset-authorgit commit --amend --reset-authorgit commit --amend --reset-authorgit commit --amend --reset-authorcd .."use client";
 
 const USERS_KEY = "siyaka_users_v1";
 const SESSION_KEY = "siyaka_session_v1";

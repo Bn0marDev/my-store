@@ -62,4 +62,12 @@ export function getOrderByTracking(trackingCode) {
 
 export function orderStatuses() { return [...ORDER_STATUSES]; }
 
+export function deleteOrder(orderId) {
+  const orders = loadOrders();
+  const filtered = orders.filter(o => o.id !== orderId);
+  saveOrders(filtered);
+  try { window.dispatchEvent(new Event('orders:update')); } catch {}
+  return filtered;
+}
+
 

@@ -17,7 +17,11 @@ export default function Home() {
   const [selectedCategory, setSelectedCategory] = React.useState("الكل");
   const [products, setProducts] = React.useState([]);
   const [favoriteIds, setFavoriteIds] = React.useState([]);
-  const [settings, setSettings] = React.useState(loadSettings());
+  // اجعل النصوص ثابتة لتجنب مشاكل Hydration
+  const [settings, setSettings] = React.useState({
+    heroTitle: "أزياء عصرية بأسعار مناسبة وتغليف فاخر",
+    heroSubtitle: "تسوق أحدث صيحات الموضة مع شياكة، تجربة تسوق سهلة وتوصيل سريع!"
+  });
 
   React.useEffect(() => {
     setProducts(loadProducts());
@@ -52,10 +56,10 @@ export default function Home() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden py-20 bg-gradient-to-b from-neutral-50 to-white">
+      <section className="relative overflow-hidden py-20 bg-[var(--background)]">
         <div className="container mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-4 text-neutral-900">{settings.heroTitle}</h1>
-          <p className="text-base md:text-lg mb-8 text-neutral-700">{settings.heroSubtitle}</p>
+          <h1 className="text-4xl md:text-5xl font-extrabold mb-4" style={{color: "var(--primary-color)"}}>{settings.heroTitle}</h1>
+          <p className="text-base md:text-lg mb-8" style={{color: "var(--muted)"}}>{settings.heroSubtitle}</p>
           <a
             href="#products"
             className="btn-primary inline-block py-3 px-6 rounded-full text-lg font-semibold"
@@ -108,7 +112,7 @@ function ProductCard({ product, favoriteIds, setFavoriteIds }) {
   const fav = favoriteIds.includes(product.id);
   const stats = getProductStats(product.id);
   return (
-    <Card className="p-0 flex flex-col hover:shadow-md transition border border-neutral-200 bg-white">
+    <Card className="p-0 flex flex-col hover:shadow-md transition border border-[var(--border)] bg-[var(--card-bg)]">
       <Image
         src={product.image}
         alt={product.name}
@@ -116,21 +120,21 @@ function ProductCard({ product, favoriteIds, setFavoriteIds }) {
         height={400}
         className="rounded-t-2xl object-cover w-full h-auto transition-transform duration-300 hover:scale-[1.02]"
       />
-      <CardContent className="pt-4 bg-white">
+      <CardContent className="pt-4 bg-[var(--card-bg)]">
         <div className="flex items-start justify-between mb-2">
           <div>
-            <h3 className="text-lg font-bold mb-1 text-neutral-900">{product.name}</h3>
-            <p className="text-sm mb-2 text-neutral-600">{product.description}</p>
+            <h3 className="text-lg font-bold mb-1" style={{color: "var(--primary-color)"}}>{product.name}</h3>
+            <p className="text-sm mb-2" style={{color: "var(--muted)"}}>{product.description}</p>
           </div>
-          <button aria-label="تبديل المفضلة" className={`p-2 rounded-full border ${fav ? 'bg-red-50 border-red-200 text-red-600' : 'bg-white border-neutral-200 text-neutral-500'}`} onClick={() => { setFavoriteIds(toggleFavorite(product)); }}>
+          <button aria-label="تبديل المفضلة" className={`p-2 rounded-full ${fav ? 'text-red-600' : 'text-[var(--muted)]'}`} onClick={() => { setFavoriteIds(toggleFavorite(product)); }}>
             <FaHeart className={`${fav ? 'fill-red-500' : ''}`} />
           </button>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-xl font-extrabold text-neutral-900">{formatLYD(product.price)}</span>
+          <span className="text-xl font-extrabold" style={{color: "var(--primary-color)"}}>{formatLYD(product.price)}</span>
           <AddToCartButton product={product} />
         </div>
-        <div className="mt-3 flex items-center gap-4 text-neutral-600">
+        <div className="mt-3 flex items-center gap-4" style={{color: "var(--muted)"}}>
           <span className="inline-flex items-center gap-1 text-sm"><FaHeart /> {stats.likes}</span>
           <span className="inline-flex items-center gap-1 text-sm"><FaCartPlus /> {stats.added}</span>
           <span className="inline-flex items-center gap-1 text-sm"><FaCheckCircle /> {stats.purchases}</span>
